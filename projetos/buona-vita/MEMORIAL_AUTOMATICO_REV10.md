@@ -8,7 +8,8 @@
 
 | Sistema | Qtd. | Especificação e Fundamento Legal |
 |---|---:|---|
-| Extintor PQS-ABC 4 kg (1 UE) | **11** | COSCIP-PE Arts. 32–35; suporte (parte sup. ≤ 1,60 m), disco e demarcação 1,00 × 1,00 m |
+| Extintor PQS-ABC 4 kg (1 UE) | **10** | COSCIP-PE Arts. 32–35; suporte (parte sup. ≤ 1,60 m), disco e demarcação 1,00 × 1,00 m |
+| Extintor CO2 6 kg (1 UE — Classe B/C) | **3** | Escritório (`E03B`), Portaria (`E04B`) e Casa de Bombas (`E11`) — computadores, CFTV e quadros elétricos |
 | Bloco autônomo LED de teto 100 lm | **9** | COSCIP-PE Art. 206 + RT 001/2023 (`7` no Clube incl. Escritório e Copa/WC + `2` na Academia); bivolt 100–240 V, autonomia ≥ 1 h |
 | Placa fotoluminescente S12 (SAÍDA) | **10** | COSCIP-PE Art. 209 § 2º + NBR 16820 ($A > L^2/2000$): **4× 20 x 40 cm, 4× 15 x 30 cm, 2× 25 x 50 cm** |
 | Hidrante público de coluna (Vila) | **2** | COSCIP-PE Art. 8º, § 1º (1.149 lotes). R01 verificado pelo critério funcional (Art. 53 §§ 3º–4º) |

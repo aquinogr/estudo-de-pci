@@ -21,7 +21,7 @@
 | **TOTAL RECINTO (Portões)** | **2.660,00** | **$2.660 \times 1 = 2.660$ p.** | **$2.660/100 = 26{,}6 \rightarrow \mathbf{27\text{ UP}}$** | **4× Portão 4,00 m (32 UP)** | **ATENDE** |
 
 ## 3. Sistemas Preventivos
-- **Extintores (`Art. 32`, verificados pela régua de caminhamento real `aquinogr.github.io/medidas`):** `10× PQS-ABC 4 kg` + `3× CO2 6 kg` + `1× Carreta PQS 20 kg` nos geradores; caminhamento real máx. `16,8 m ≤ 20,0 m`.
-- **Iluminação (`Art. 206` + `RT 001/2023`):** `18` blocos/projetores LED com backup no gerador reserva.
-- **Sinalização (`Art. 209 § 2º` + `NBR 16820` + `NT 001/2019 Arts. 7º e 9º`):** `14` placas/faixas `S12` + Nota de Controle de Público junto ao carimbo + Placa de Lotação Máxima (`2.660 PESSOAS`) na fachada.
-- **Central de Geradores:** `2× 180 kVA` (principal + reserva QTA), gradil `1,80 m`, bacia `≥ 110%`, aterramento `NBR 5410/5419`.
+- **Extintores (`Art. 32`, verificados pela régua de caminhamento real `aquinogr.github.io/medidas`):** `9× PQS-ABC 4 kg` + **`2× PQS-ABC 12 kg` (`1` por gerador)** + **`4× CO2 6 kg`** (Dimmer, House Mix, Bilheteria/TI e QTA); caminhamento real máx. `16,8 m ≤ 20,0 m`.
+- **Iluminação em Estruturas Efêmeras (`Art. 206` + `RT 001/2023`):** `18` blocos/projetores autônomos LED de sobrepor IP65 com eletroduto rígido antichama ou cabo PP duplo isolamento (`h ≥ 2,50 m`) + backup no gerador reserva.
+- **Sinalização (`Art. 209 § 2º` + `NBR 16820` + `NT 001/2019 Arts. 7º e 9º`):** `14` placas/faixas `S12` + `2` placas `PERIGO — ALTA TENSÃO` (`NBR 16820 A4 / NR-10`, `20 × 30 cm`, `h = 1,80 m`) + Nota de Controle de Público junto ao carimbo + Placa de Lotação Máxima (`2.660 PESSOAS`) na fachada.
+- **Central de Geradores:** `2× 180 kVA` (principal + reserva QTA), isolada por **alambrado ou tapume metálico `≥ 1,80 m`**, **bandeja portátil PEAD/lona impermeável ou dique de terra/brita forrado com manta PEAD (`≥ 110%`) + Kit de Mitigação Ambiental**, aterramento `NBR 5410/5419`.

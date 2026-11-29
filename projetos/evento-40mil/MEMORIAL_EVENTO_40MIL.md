@@ -26,6 +26,6 @@
 - **Catracas reversíveis (`6.1.23–24`):** $\lceil 38460 / 660 \rceil = 59$ mín. → **Previstas `64` catracas** fora da conta de saída.
 - **Corredores de Brigada (`10.1.7`, > 10.000 p.):** `3` corredores livres com **`3,00 m ≥ 2,50 m`**.
 - **Acessos e Área de Viaturas (`10.1.13` e `12.6`):** `2` acessos opostos **`5,00 × 4,50 m`** + área reservada **`20,00 × 8,00 m`**.
-- **Central de Geradores (`12.9`):** `3× 500 kVA` (2 principais + 1 reserva automática QTA), bacia de contenção `≥ 110%`, gradil `≥ 1,80 m`, aterramento `NBR 5410/5419`, `2` carretas PQS `20 kg` + `4× CO2 6 kg`.
-- **Extintores (`COSCIP Art. 32`):** `28× PQS-ABC 4 kg` + `10× CO2 6 kg` + `2× Carretas PQS 20 kg`.
-- **Iluminação, Sonorização e Comando:** `44` projetores/blocos LED (`RT 001/2023`), sonorização setorizada com autonomia `≥ 120 min` (`9.8.5`), Sala de Comando panorâmica (`9.8`) e `2` Postos de APH (`12.11`).
+- **Central de Geradores (`12.9`):** `3× 500 kVA` (2 principais + 1 reserva automática QTA), isolada por **alambrado ou tapume metálico `≥ 1,80 m`**, contenção portátil em **bandeja PEAD/lona impermeável ou dique de terra/brita forrado com manta PEAD (`≥ 110%`) + Kit de Mitigação Ambiental (mantas absorventes)**, aterramento `NBR 5410/5419`, **`3× PQS-ABC 12 kg` (`1` por gerador)** + `1× CO2 6 kg` no QTA + **Placas `PERIGO — ALTA TENSÃO` (`NBR 16820 A4 / NR-10`, `20 × 30 cm`, `h = 1,80 m`)**.
+- **Extintores (`COSCIP Art. 32`):** `26× PQS-ABC 4 kg` + `3× PQS-ABC 12 kg` (1 por gerador) + `8× CO2 6 kg` (Sala de Comando, House Mix, Dimmer, Bilheteria/TI e QTA).
+- **Iluminação em Estruturas Efêmeras, Sonorização e Comando:** `44` projetores/blocos autônomos LED de sobrepor IP65 (2 faróis, `600–2.000 lm`) com eletroduto rígido antichama ou cabo PP duplo isolamento (`h ≥ 2,50 m`) + backup no gerador reserva, sonorização setorizada com autonomia `≥ 120 min` (`9.8.5`), Sala de Comando panorâmica (`9.8`) e `2` Postos de APH (`12.11`).
