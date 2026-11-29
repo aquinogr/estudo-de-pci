@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estudo de PCI em FreeCAD — CBMPE / COSCIP-PE</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #ffffff; --ink: #1a2230; --muted: #5a6577;
+    --border: #dfe4ec; --red: #b91c1c; --red-soft: #fef2f2;
+    --green: #15803d; --green-soft: #f0fdf4; --blue: #1d4ed8; --blue-soft: #eff6ff;
+    --amber: #b45309; --amber-soft: #fffbeb;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; }
+  header { background: linear-gradient(135deg, #161e2e 0%, #2b1820 60%, #7f1d1d 100%); color: #fff; padding: 24px 20px 0; border-bottom: 3px solid var(--red); }
+  .wrap { max-width: 1260px; margin: 0 auto; }
+  .hero-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; padding-bottom: 18px; }
+  h1 { margin: 0 0 6px; font-size: clamp(1.35rem, 2.4vw, 1.95rem); letter-spacing: -0.02em; }
+  .sub { margin: 0; color: #dbe2ee; font-size: 0.95rem; max-width: 780px; }
+  .badge-top { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22); padding: 6px 12px; border-radius: 999px; font-size: 0.82rem; color: #fff; text-decoration: none; }
+  .badge-top:hover { background: rgba(255,255,255,.22); }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .tab-btn { appearance: none; border: 0; background: rgba(255,255,255,.10); color: #e5eaf3; padding: 12px 20px; font-size: 0.95rem; font-weight: 600; border-radius: 10px 10px 0 0; cursor: pointer; transition: .15s; }
+  .tab-btn:hover { background: rgba(255,255,255,.18); color: #fff; }
+  .tab-btn.active { background: var(--bg); color: var(--red); }
+  main { padding: 24px 20px 56px; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .notice { background: var(--amber-soft); border: 1px solid #fde68a; border-left: 4px solid var(--amber); padding: 12px 16px; border-radius: 8px; font-size: 0.9rem; margin-bottom: 20px; }
+  .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 20px; }
+  .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+  .kpi .lbl { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 700; }
+  .kpi .val { font-size: 1.25rem; font-weight: 800; margin-top: 4px; color: var(--ink); }
+  .kpi .meta { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+  .kpi.ok .val { color: var(--green); }
+  .kpi.red .val { color: var(--red); }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 8px; font-weight: 600; font-size: 0.88rem; text-decoration: none; border: 1px solid var(--border); background: var(--card); color: var(--ink); transition: .15s; }
+  .btn:hover { border-color: #94a3b8; transform: translateY(-1px); }
+  .btn.primary { background: var(--red); color: #fff; border-color: var(--red); }
+  .btn.primary:hover { background: #991b1b; }
+  .btn.blue { background: var(--blue-soft); color: var(--blue); border-color: #bfdbfe; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; margin-bottom: 22px; }
+  .card h2 { margin: 0 0 10px; font-size: 1.12rem; color: var(--red); }
+  .formula-box { background: var(--red-soft); border: 1px solid #fecaca; border-radius: 8px; padding: 12px 14px; margin-bottom: 14px; font-size: 0.9rem; }
+  .formula-box code { background: #fff; padding: 2px 6px; border-radius: 4px; font-weight: 700; color: var(--red); border: 1px solid #fca5a5; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+  th { background: #f1f5f9; font-weight: 700; color: #334155; }
+  .table-wrap { overflow-x: auto; }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; }
+  .pill.ok { background: var(--green-soft); color: var(--green); border: 1px solid #bbf7d0; }
+  .pill.info { background: var(--blue-soft); color: var(--blue); border: 1px solid #bfdbfe; }
+  .gallery-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin: 26px 0 14px; }
+  .gallery-head h2 { margin: 0; font-size: 1.2rem; }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 16px; }
+  .sheet-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; transition: .15s; }
+  .sheet-card:hover { box-shadow: 0 8px 24px rgba(15,23,42,.08); border-color: #cbd5e1; }
+  .sheet-thumb { position: relative; background: #fff; aspect-ratio: 841/594; overflow: hidden; cursor: zoom-in; border-bottom: 1px solid var(--border); }
+  .sheet-thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .sheet-num { position: absolute; top: 8px; left: 8px; background: rgba(26,34,48,.88); color: #fff; font-size: 0.75rem; font-weight: 700; padding: 3px 8px; border-radius: 6px; }
+  .sheet-body { padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .sheet-title { font-size: 0.9rem; font-weight: 600; color: var(--ink); }
+  .sheet-links { display: flex; gap: 8px; margin-top: auto; flex-wrap: wrap; }
+  .sheet-links a, .sheet-links button { font-size: 0.8rem; font-weight: 600; padding: 6px 10px; border-radius: 6px; border: 1px solid var(--border); background: #f8fafc; color: var(--ink); text-decoration: none; cursor: pointer; }
+  .sheet-links a.pdf { background: var(--red-soft); color: var(--red); border-color: #fecaca; }
+  .sheet-links button.zoom { background: var(--blue-soft); color: var(--blue); border-color: #bfdbfe; }
+  /* Lightbox */
+  .lb { position: fixed; inset: 0; background: rgba(15,23,42,.92); display: none; flex-direction: column; z-index: 9999; }
+  .lb.open { display: flex; }
+  .lb-bar { display: flex; justify-content: space-between; align-items: center; padding: 12px 18px; color: #fff; background: rgba(0,0,0,.35); gap: 12px; flex-wrap: wrap; }
+  .lb-title { font-weight: 600; font-size: 0.95rem; }
+  .lb-ctrl { display: flex; gap: 8px; align-items: center; }
+  .lb-ctrl button, .lb-ctrl a { background: rgba(255,255,255,.14); color: #fff; border: 1px solid rgba(255,255,255,.24); padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 0.85rem; text-decoration: none; }
+  .lb-ctrl button:hover, .lb-ctrl a:hover { background: rgba(255,255,255,.26); }
+  .lb-stage { flex: 1; overflow: auto; display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .lb-stage img { max-width: 96%; max-height: 92%; background: #fff; box-shadow: 0 12px 40px rgba(0,0,0,.5); transition: transform .15s; transform-origin: center center; }
+  footer { text-align: center; padding: 24px 20px; color: var(--muted); font-size: 0.84rem; border-top: 1px solid var(--border); background: #fff; }
+  footer a { color: var(--red); font-weight: 600; text-decoration: none; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="hero-top">
+      <div>
+        <h1>Estudo de Projetos de PCI em FreeCAD (CBMPE)</h1>
+        <p class="sub">Três projetos completos 100% modelados em FreeCAD 3D BIM (<code>.FCStd</code>), pranchas A1 vetoriais (<code>841 × 594 mm</code>, zero raster) e arquivos CAD <code>DXF R12</code>, seguindo o COSCIP-PE (Dec. 19.644/1997 até Dec. 58.690/2025), NT 1.02, RT 001/2023, NT 001/2019, NT 1.06/2024 e NT SENASP.</p>
+      </div>
+      <a class="badge-top" href="https://aquinogr.github.io/medidas/" target="_blank" rel="noopener">📏 Réguas de Medição CBMPE (aquinogr.github.io/medidas)</a>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="buona-vita" role="tab">1. PCI Buona Vita (12 pranchas)</button>
+      <button class="tab-btn" data-tab="evento-40mil" role="tab">2. PCI Evento 40 mil (9 pranchas · SENASP)</button>
+      <button class="tab-btn" data-tab="evento-pequeno" role="tab">3. PCI Evento Pequeno (8 pranchas · COSCIP)</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="notice">
+    <strong>Aviso técnico:</strong> todos os 3 conjuntos são <strong>estudos técnicos simulados</strong> (não destinados a protocolo no CBMPE), elaborados 100% em CAD/FreeCAD para demonstrar a aplicação correta dos <strong>dois métodos oficiais de cálculo populacional</strong> e das <strong>três réguas de medição</strong> do CBMPE.
+  </div>
+
+  <!-- ===================== ABA 1: PCI BUONA VITA ===================== -->
+  <section id="tab-buona-vita" class="panel active">
+    <div class="summary-grid">
+      <div class="kpi"><div class="lbl">Método de Cálculo</div><div class="val">COSCIP-PE (Regra Geral)</div><div class="meta">Arts. 179–181, Tabela 1 e NT 1.06/2024</div></div>
+      <div class="kpi"><div class="lbl">Vila + Áreas Comuns</div><div class="val">1.149 lotes · 1.241 m²</div><div class="meta">Núcleo entrada 824 m² &lt; 930 m² (sem hidrante predial)</div></div>
+      <div class="kpi ok"><div class="lbl">Caminhamento Real (Art. 32)</div><div class="val">Máx. 16,7 m ≤ 20,0 m</div><div class="meta">Auditado por Dijkstra 0,20 m passando pelas portas</div></div>
+      <div class="kpi ok"><div class="lbl">Iluminação (RT 001/2023)</div><div class="val">9 blocos LED 100 lm</div><div class="meta">7 no Clube (incl. Escritório e Copa/WC) + 2 Academia</div></div>
+    </div>
+
+    <div class="actions">
+      <a class="btn primary" href="projetos/buona-vita/PLANTAS_PCI_BV_REV10.pdf" target="_blank">📄 Caderno Completo PDF (12 pranchas A1)</a>
+      <a class="btn blue" href="projetos/buona-vita/modelos/Buona_Vita_REV10.FCStd" download>🧊 Modelo 3D FreeCAD (.FCStd)</a>
+      <a class="btn" href="projetos/buona-vita/MEMORIAL_AUTOMATICO_REV10.md" target="_blank">📝 Memorial Descritivo (.md)</a>
+    </div>
+
+    <div class="card">
+      <h2>Memorial de Cálculo — População e Saídas (COSCIP-PE Arts. 179–181, Tabela 1 e NT 1.06/2024)</h2>
+      <div class="formula-box">
+        <strong>Fórmula (Art. 181):</strong> <code>N = P / C(d)</code> <em>(arredondado para cima, § 1º)</em> &nbsp;|&nbsp;
+        <strong>N</strong> = Unidades de Passagem (<code>1 UP = 0,55 m</code>, Art. 179 § 2º) &nbsp;·&nbsp;
+        <strong>P</strong> = População (Tabela 1: Tipo H = <code>1 p/m²</code>; Tipo F = <code>1 p/9 m²</code>; Tipo Q estação água → Tipo L = <code>1 p/20 m²</code>) &nbsp;·&nbsp;
+        <strong>C(d)</strong> = Capacidade das portas (<code>100</code>).<br>
+        <strong>Equivalência de portas (Art. 180, Dec. 58.690/2025):</strong> <code>0,80 m = 1 UP</code> (descarga ≥ 0,90 m, § 3º) · <code>1,00 m = 2 UP</code> · <code>1,50 m = 3 UP</code> · <code>2,00 m = 4 UP</code>.
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Bloco</th><th>Ocupação</th><th>Área (m²)</th><th>Cálculo de P (Tabela 1)</th><th>N = P / C(d)</th><th>Saídas Previstas (Art. 180)</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td><strong>CL — Clube Social</strong></td><td>Tipo H</td><td>672,40</td><td>672,40 × 1 = <strong>673 p.</strong> (Salão 188 p.)</td><td>673 / 100 = 6,73 → <strong>7 UP</strong></td><td>3×PD 2,00m (12) + 2×PD 1,50m (6) + 1×P 1,20m (2) = <strong>20 UP</strong></td><td><span class="pill ok">20 ≥ 7 UP · ATENDE</span></td></tr>
+            <tr><td><strong>AC — Academia</strong></td><td>Tipo H</td><td>249,10</td><td>249,10 × 1 = <strong>250 p.</strong></td><td>250 / 100 = 2,50 → <strong>3 UP</strong></td><td>1×PD 2,00m (4) + 1×PD 1,50m (3) = <strong>7 UP</strong></td><td><span class="pill ok">7 ≥ 3 UP · ATENDE</span></td></tr>
+            <tr><td><strong>PO — Portaria</strong></td><td>Tipo F</td><td>48,00</td><td>48,00 / 9 = <strong>6 p.</strong></td><td>6 / 100 = 0,06 → <strong>1 UP</strong></td><td>1×P 0,90m = <strong>1 UP</strong> (Art. 180 §§ 1º e 3º)</td><td><span class="pill ok">1 ≥ 1 UP · ATENDE</span></td></tr>
+            <tr><td><strong>CQ5 — Churr. 5/6</strong></td><td>Tipo H</td><td>84,00</td><td>84,00 × 1 = <strong>84 p.</strong></td><td>84 / 100 → <strong>1 UP</strong></td><td>Aberta nos 4 lados (perímetro livre)</td><td><span class="pill ok">SAÍDA FRANCA</span></td></tr>
+            <tr><td><strong>CQ1–4 — Churr. 1–4</strong></td><td>Tipo H</td><td>26,01 cada</td><td>26,01 × 1 = <strong>27 p.</strong> cada</td><td>27 / 100 → <strong>1 UP</strong></td><td>Abertas nos 4 lados (perímetro livre)</td><td><span class="pill ok">SAÍDA FRANCA</span></td></tr>
+            <tr><td><strong>CB — Casa Bombas</strong></td><td>Tipo Q (NT 1.06 → L)</td><td>30,00</td><td>30,00 / 20 = <strong>2 p.</strong></td><td>2 / 100 → <strong>1 UP</strong></td><td>1×P 1,20m = <strong>2 UP</strong></td><td><span class="pill ok">2 ≥ 1 UP · ATENDE</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="gallery-head"><h2>Pranchas A1 Vetoriais — PCI Buona Vita (REV10 Auditada)</h2><span>Clique em qualquer prancha para ampliar em tela cheia</span></div>
+    <div class="gallery" id="gal-buona-vita"></div>
+  </section>
+
+  <!-- ===================== ABA 2: PCI EVENTO 40 MIL ===================== -->
+  <section id="tab-evento-40mil" class="panel">
+    <div class="summary-grid">
+      <div class="kpi red"><div class="lbl">Método de Cálculo</div><div class="val">NT SENASP (Federal)</div><div class="meta">COSCIP Art. 15 § 7º · Público &gt; 40.000 p. (&gt; 10.000 m²)</div></div>
+      <div class="kpi"><div class="lbl">Área Útil de Público</div><div class="val">13.020 m²</div><div class="meta">11.820 m² em pé (&gt; 10k m²) + 1.200 m² camarotes</div></div>
+      <div class="kpi"><div class="lbl">População (Saídas / Real)</div><div class="val">50.280 / 38.460 p.</div><div class="meta">D=4 p/m² p/ saídas · D=3 p/m² p/ venda de ingressos</div></div>
+      <div class="kpi ok"><div class="lbl">Saídas + Catracas</div><div class="val">129 m ≥ 115 m · 64 catr.</div><div class="meta">T=5 min, F=83 (E=415 p/m) · 3 corredores brigada 3,0 m</div></div>
+    </div>
+
+    <div class="actions">
+      <a class="btn primary" href="projetos/evento-40mil/PLANTAS_PCI_EVENTO_40MIL.pdf" target="_blank">📄 Caderno Completo PDF (9 pranchas A1)</a>
+      <a class="btn blue" href="projetos/evento-40mil/modelos/Evento_40Mil_SENASP.FCStd" download>🧊 Modelo 3D FreeCAD (.FCStd)</a>
+      <a class="btn" href="projetos/evento-40mil/MEMORIAL_EVENTO_40MIL.md" target="_blank">📝 Memorial Descritivo (.md)</a>
+    </div>
+
+    <div class="card">
+      <h2>Enquadramento CBMPE e Memorial de Cálculo — Show &gt; 40.000 Pessoas (NT SENASP)</h2>
+      <div class="formula-box">
+        <strong>Critério de Projeto (Risco III):</strong> Estruturas montadas <code>2.160 m² &gt; 930 m²</code> + <strong>Controle de Acesso de Público</strong> (Dec. 52.005/2021 Art. 6º I/III + Port. 099/2017 Art. 1º V/VI).<br>
+        <strong>Critério CBMPE p/ Norma Federal:</strong> Área útil em pé <code>11.820 m² &gt; 10.000 m²</code> (<code>47.280 pessoas &gt; 40.000</code> a 4 p/m²) → autorizada a <strong>NT SENASP</strong> (COSCIP Art. 15 § 7º).<br>
+        <strong>Fórmulas (SENASP Seção 7):</strong> <code>E = F × T</code> e <code>L = P / E = P / (F × T)</code> · <strong>F</strong> = <code>83 p/min·m</code> (horizontal) / <code>66</code> (escadas) · <strong>T</strong> = <code>5 min</code> (pista/evento aberto, item 7.2.4) → <code>E = 415 p/m</code> (horiz.) e <code>330 p/m</code> (escadas).
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Setor</th><th>Área útil (m²)</th><th>Densidade</th><th>P<sub>saídas</sub></th><th>P<sub>real</sub> (ingressos)</th><th>E = F × T</th><th>L<sub>exig</sub></th><th>L<sub>prev</sub></th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td><strong>A — Frontstage</strong></td><td>2.520</td><td>4 / 3 p/m²</td><td>10.080</td><td>7.560</td><td>83×5 = 415</td><td>25 m</td><td>30,00 m (6× 5,0 m)</td><td><span class="pill ok">ATENDE</span></td></tr>
+            <tr><td><strong>B — Pista Oeste</strong></td><td>3.100</td><td>4 / 3 p/m²</td><td>12.400</td><td>9.300</td><td>83×5 = 415</td><td>30 m</td><td>33,00 m (6× 5,5 m)</td><td><span class="pill ok">ATENDE</span></td></tr>
+            <tr><td><strong>C — Pista Central</strong></td><td>3.100</td><td>4 / 3 p/m²</td><td>12.400</td><td>9.300</td><td>83×5 = 415</td><td>30 m</td><td>33,00 m (6× 5,5 m)</td><td><span class="pill ok">ATENDE</span></td></tr>
+            <tr><td><strong>D — Pista Leste</strong></td><td>3.100</td><td>4 / 3 p/m²</td><td>12.400</td><td>9.300</td><td>83×5 = 415</td><td>30 m</td><td>33,00 m (6× 5,5 m)</td><td><span class="pill ok">ATENDE</span></td></tr>
+            <tr><td><strong>Camarote VIP Oeste</strong></td><td>600</td><td>2,5 p/m²</td><td>1.500</td><td>1.500</td><td>66×5 = 330</td><td>5 m esc.</td><td>6,00 m (2× esc. 3,0 m)</td><td><span class="pill ok">ATENDE</span></td></tr>
+            <tr><td><strong>Camarote VIP Leste</strong></td><td>600</td><td>2,5 p/m²</td><td>1.500</td><td>1.500</td><td>66×5 = 330</td><td>5 m esc.</td><td>6,00 m (2× esc. 3,0 m)</td><td><span class="pill ok">ATENDE</span></td></tr>
+            <tr><td><strong>TOTAL GERAL</strong></td><td><strong>13.020</strong></td><td><strong>4/3 e 2,5</strong></td><td><strong>50.280</strong></td><td><strong>38.460</strong></td><td><strong>415 / 330</strong></td><td><strong>115 m + 10 m</strong></td><td><strong>129 m + 12 m esc.</strong></td><td><span class="pill ok">ATENDE</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="gallery-head"><h2>Pranchas A1 Vetoriais — PCI Evento &gt; 40 mil Pessoas</h2><span>Inclui Central de Geradores 3×500 kVA, Palco Treliçado 3D, Plano de Abandono e Pranchas Padrão</span></div>
+    <div class="gallery" id="gal-evento-40mil"></div>
+  </section>
+
+  <!-- ===================== ABA 3: PCI EVENTO PEQUENO ===================== -->
+  <section id="tab-evento-pequeno" class="panel">
+    <div class="summary-grid">
+      <div class="kpi"><div class="lbl">Método de Cálculo</div><div class="val">COSCIP-PE (Regra Geral)</div><div class="meta">≤ 10.000 m² / ≤ 40.000 p. → vedada NT SENASP</div></div>
+      <div class="kpi"><div class="lbl">Critério de Projeto PCI</div><div class="val">1.032 m² &gt; 930 m²</div><div class="meta">Estruturas montadas &gt; 930 m² + Controle de Público</div></div>
+      <div class="kpi"><div class="lbl">População (Tabela 1)</div><div class="val">2.660 pessoas</div><div class="meta">Tipo H (NT 1.06/2024 item 4.5): 1 pessoa/m²</div></div>
+      <div class="kpi ok"><div class="lbl">Saídas (Art. 180/181)</div><div class="val">32 UP ≥ 27 UP</div><div class="meta">4× Portão 4,00 m (8 UP cada) + 2× Esc. 1,65 m (6 UP)</div></div>
+    </div>
+
+    <div class="actions">
+      <a class="btn primary" href="projetos/evento-pequeno/PLANTAS_PCI_EVENTO_PEQUENO.pdf" target="_blank">📄 Caderno Completo PDF (8 pranchas A1)</a>
+      <a class="btn blue" href="projetos/evento-pequeno/modelos/Evento_Pequeno_COSCIP.FCStd" download>🧊 Modelo 3D FreeCAD (.FCStd)</a>
+      <a class="btn" href="projetos/evento-pequeno/MEMORIAL_EVENTO_PEQUENO.md" target="_blank">📝 Memorial Descritivo (.md)</a>
+    </div>
+
+    <div class="card">
+      <h2>Enquadramento CBMPE e Memorial de Cálculo — Show Pequeno / Médio (COSCIP-PE)</h2>
+      <div class="formula-box">
+        <strong>Critério de Projeto (Risco III):</strong> Estruturas montadas <code>1.032 m² &gt; 930 m²</code> + <strong>Controle de Acesso de Público</strong> (Dec. 52.005/2021 Art. 6º I/III + Port. 099/2017 Art. 1º V/VI).<br>
+        <strong>Por que usa COSCIP-PE (e não SENASP):</strong> A área de público (<code>2.660 m²</code>) é inferior a <code>10.000 m²</code> (<code>≤ 40.000 pessoas</code>); logo, aplica-se o <strong>COSCIP-PE Arts. 179–181 + Tabela 1 + NT 001/2019 + NT 1.06/2024 (Tipo H)</strong>.<br>
+        <strong>Fórmula (Art. 181):</strong> <code>N = P / C(d)</code> (arred. p/ cima) · Tipo H: <code>1 p/m²</code>, <code>C = 100</code> (portas/portões) e <code>C = 75</code> (escadas). Portão <code>4,00 m = 8 UP</code> (Art. 180, Dec. 58.690/2025).
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Setor / Ambiente</th><th>Área (m²)</th><th>Cálculo de P (Tabela 1)</th><th>N = P / C(d)</th><th>Saídas Previstas (Art. 180)</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Pista Geral Descoberta</td><td>1.920,00</td><td>1.920 × 1 = 1.920 p.</td><td>1.920 / 100 → 20 UP</td><td>Computada nas saídas gerais</td><td><span class="pill info">CONJUNTO</span></td></tr>
+            <tr><td>Pista VIP Coberta (Tenda)</td><td>180,00</td><td>180 × 1 = 180 p.</td><td>180 / 100 → 2 UP</td><td>Acesso direto às saídas gerais</td><td><span class="pill info">CONJUNTO</span></td></tr>
+            <tr><td>Praça de Alimentação Coberta</td><td>320,00</td><td>320 × 1 = 320 p.</td><td>320 / 100 → 4 UP</td><td>Acesso direto às saídas gerais</td><td><span class="pill info">CONJUNTO</span></td></tr>
+            <tr><td><strong>Camarote Elevado (Escadas)</strong></td><td>240,00</td><td>240 × 1 = 240 p.</td><td>240 / 75 = 3,20 → <strong>4 UP</strong></td><td><strong>2× Escadas 1,65 m (3 + 3 = 6 UP)</strong></td><td><span class="pill ok">6 ≥ 4 UP · ATENDE</span></td></tr>
+            <tr><td><strong>TOTAL RECINTO (Portões)</strong></td><td><strong>2.660,00</strong></td><td><strong>2.660 × 1 = 2.660 p.</strong></td><td><strong>2.660 / 100 = 26,6 → 27 UP</strong></td><td><strong>4× Portão 4,00 m (4 × 8 = 32 UP)</strong></td><td><span class="pill ok">32 ≥ 27 UP · ATENDE</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="gallery-head"><h2>Pranchas A1 Vetoriais — PCI Evento Pequeno (&lt; 40 mil Pessoas)</h2><span>Inclui Geradores 2×180 kVA, Palco 14×10 m, Camarote, Praça e Pranchas Padrão</span></div>
+    <div class="gallery" id="gal-evento-pequeno"></div>
+  </section>
+</main>
+
+<!-- LIGHTBOX ZOOM -->
+<div class="lb" id="lightbox" role="dialog" aria-modal="true">
+  <div class="lb-bar">
+    <div class="lb-title" id="lb-title"></div>
+    <div class="lb-ctrl">
+      <button id="lb-prev">← Anterior</button>
+      <button id="lb-next">Próxima →</button>
+      <button id="lb-zout">−</button>
+      <button id="lb-zreset">100%</button>
+      <button id="lb-zin">+</button>
+      <a id="lb-pdf" href="#" target="_blank">PDF A1</a>
+      <a id="lb-dxf" href="#" download>DXF R12</a>
+      <button id="lb-close">✕ Fechar</button>
+    </div>
+  </div>
+  <div class="lb-stage" id="lb-stage"><img id="lb-img" alt="Prancha A1"></div>
+</div>
+
+<footer>
+  Estudo Técnico de Engenharia Contra Incêndio em FreeCAD · CBMPE / COSCIP-PE ·
+  Referência obrigatória de caminhamentos e réguas: <a href="https://aquinogr.github.io/medidas/" target="_blank" rel="noopener">aquinogr.github.io/medidas</a>
+</footer>
+
+<script>
+const CATALOG = {"buona-vita": [{"num": "01/12", "titulo": "Implantação Geral — Áreas Comuns, Hidrantes e Enquadramento", "stem": "BV_PCI_01_IMPLANTACAO_REV10", "preview": "assets/previews/buona-vita/BV_PCI_01_IMPLANTACAO_REV10.png", "pdf": "projetos/buona-vita/pranchas/BV_PCI_01_IMPLANTACAO_REV10.pdf", "dxf": "projetos/buona-vita/dxf/BV_PCI_01_IMPLANTACAO_REV10.dxf"}, {"num": "02/12", "titulo": "Planta Baixa — Clube Social (1:100) + Memorial COSCIP + Caminhamentos Reais", "stem": "BV_PCI_02_CLUBE_REV10", "preview": "assets/previews/buona-vita/BV_PCI_02_CLUBE_REV10.png", "pdf": "projetos/buona-vita/pranchas/BV_PCI_02_CLUBE_REV10.pdf", "dxf": "projetos/buona-vita/dxf/BV_PCI_02_CLUBE_REV10.dxf"}, {"num": "03/12", "titulo": "Demais Blocos (AC, PO, CQ1–6, CB) + Memorial de Cálculo COSCIP", "stem": "BV_PCI_03_DEMAIS_BLOCOS_REV10", "preview": "assets/previews/buona-vita/BV_PCI_03_DEMAIS_BLOCOS_REV10.png", "pdf": "projetos/buona-vita/pranchas/BV_PCI_03_DEMAIS_BLOCOS_REV10.pdf", "dxf": "projetos/buona-vita/dxf/BV_PCI_03_DEMAIS_BLOCOS_REV10.dxf"}, {"num": "04/12", "titulo": "Cortes BIM FreeCAD (A-A, B-B, C-C) e Elevação de Alturas (1:25)", "stem": "BV_PCI_04_CORTES_REV10", "preview": "assets/previews/buona-vita/BV_PCI_04_CORTES_REV10.png", "pdf": "projetos/buona-vita/pranchas/BV_PCI_04_CORTES_REV10.pdf", "dxf": "projetos/buona-vita/dxf/BV_PCI_04_CORTES_REV10.dxf"}, {"num": "05/12", "titulo": "Detalhes Padrão — Extintores de Incêndio (COSCIP + NBR 12693)", "stem": "BV_PCI_05_DET_EXTINTORES_REV10", "preview": "assets/previews/buona-vita/BV_PCI_05_DET_EXTINTORES_REV10.png", "pdf": "projetos/buona-vita/pranchas/BV_PCI_05_DET_EXTINTORES_REV10.pdf", "dxf": "projetos/buona-vita/dxf/BV_PCI_05_DET_EXTINTORES_REV10.dxf"}, {"num": "06/12", "titulo": "Detalhes Padrão — Sinalização de Emergência (NBR 16820)", "stem": "BV_PCI_06_DET_SINALIZACAO_REV10", "preview": "assets/previews/buona-vita/BV_PCI_06_DET_SINALIZACAO_REV10.png", "pdf": "projetos/buona-vita/pranchas/BV_PCI_06_DET_SINALIZACAO_REV10.pdf", "dxf": "projetos/buona-vita/dxf/BV_PCI_06_DET_SINALIZACAO_REV10.dxf"}, {"num": "07/12", "titulo": "Detalhes Padrão — Iluminação de Emergência (RT 001/2023)", "stem": "BV_PCI_07_DET_ILUMINACAO_REV10", "preview": "assets/previews/buona-vita/BV_PCI_07_DET_ILUMINACAO_REV10.png", "pdf": "projetos/buona-vita/pranchas/BV_PCI_07_DET_ILUMINACAO_REV10.pdf", "dxf": "projetos/buona-vita/dxf/BV_PCI_07_DET_ILUMINACAO_REV10.dxf"}, {"num": "08/12", "titulo": "Detalhes Padrão — Escadas, Corrimãos e Guarda-Corpos", "stem": "BV_PCI_08_DET_ESCADAS_REV10", "preview": "assets/previews/buona-vita/BV_PCI_08_DET_ESCADAS_REV10.png", "pdf": "projetos/buona-vita/pranchas/BV_PCI_08_DET_ESCADAS_REV10.pdf", "dxf": "projetos/buona-vita/dxf/BV_PCI_08_DET_ESCADAS_REV10.dxf"}, {"num": "09/12", "titulo": "Detalhes Padrão — Hidrantes, Abrigos e Hidrante Público", "stem": "BV_PCI_09_DET_HIDRANTES_REV10", "preview": "assets/previews/buona-vita/BV_PCI_09_DET_HIDRANTES_REV10.png", "pdf": "projetos/buona-vita/pranchas/BV_PCI_09_DET_HIDRANTES_REV10.pdf", "dxf": "projetos/buona-vita/dxf/BV_PCI_09_DET_HIDRANTES_REV10.dxf"}, {"num": "10/12", "titulo": "Casa de Bombas Executiva (B1+B2+Jockey) + Wilo STEP + EPANET", "stem": "BV_PCI_10_DET_CASA_BOMBAS_REV10", "preview": "assets/previews/buona-vita/BV_PCI_10_DET_CASA_BOMBAS_REV10.png", "pdf": "projetos/buona-vita/pranchas/BV_PCI_10_DET_CASA_BOMBAS_REV10.pdf", "dxf": "projetos/buona-vita/dxf/BV_PCI_10_DET_CASA_BOMBAS_REV10.dxf"}, {"num": "11/12", "titulo": "Detalhes Padrão — Recalque, Hidrante de Fachada e Portas Antipânico", "stem": "BV_PCI_11_DET_SDAI_PORTAS_RECALQUE_REV10", "preview": "assets/previews/buona-vita/BV_PCI_11_DET_SDAI_PORTAS_RECALQUE_REV10.png", "pdf": "projetos/buona-vita/pranchas/BV_PCI_11_DET_SDAI_PORTAS_RECALQUE_REV10.pdf", "dxf": "projetos/buona-vita/dxf/BV_PCI_11_DET_SDAI_PORTAS_RECALQUE_REV10.dxf"}, {"num": "12/12", "titulo": "Detalhes Padrão — Central/Revenda GLP, SDAI e Simbologia SPK/SPDA", "stem": "BV_PCI_12_REF_SPK_SPDA_GLP_REV10", "preview": "assets/previews/buona-vita/BV_PCI_12_REF_SPK_SPDA_GLP_REV10.png", "pdf": "projetos/buona-vita/pranchas/BV_PCI_12_REF_SPK_SPDA_GLP_REV10.pdf", "dxf": "projetos/buona-vita/dxf/BV_PCI_12_REF_SPK_SPDA_GLP_REV10.dxf"}], "evento-40mil": [{"num": "01/09", "titulo": "Implantação Geral, Setorização (> 40 mil p.) e Memorial NT SENASP", "stem": "EV40_PCI_01_IMPLANTACAO_SENASP", "preview": "assets/previews/evento-40mil/EV40_PCI_01_IMPLANTACAO_SENASP.png", "pdf": "projetos/evento-40mil/pranchas/EV40_PCI_01_IMPLANTACAO_SENASP.pdf", "dxf": "projetos/evento-40mil/dxf/EV40_PCI_01_IMPLANTACAO_SENASP.dxf"}, {"num": "02/09", "titulo": "Plantas Ampliadas (1:100 / 1:50) — Palco, Camarins, Camarote e House Mix", "stem": "EV40_PCI_02_PALCO_CAMAROTE_HOUSEMIX", "preview": "assets/previews/evento-40mil/EV40_PCI_02_PALCO_CAMAROTE_HOUSEMIX.png", "pdf": "projetos/evento-40mil/pranchas/EV40_PCI_02_PALCO_CAMAROTE_HOUSEMIX.pdf", "dxf": "projetos/evento-40mil/dxf/EV40_PCI_02_PALCO_CAMAROTE_HOUSEMIX.dxf"}, {"num": "03/09", "titulo": "Cortes Gerais da Arena e Plano de Abandono por Setor (T ≤ 5 min)", "stem": "EV40_PCI_03_CORTES_PLANO_ABANDONO", "preview": "assets/previews/evento-40mil/EV40_PCI_03_CORTES_PLANO_ABANDONO.png", "pdf": "projetos/evento-40mil/pranchas/EV40_PCI_03_CORTES_PLANO_ABANDONO.pdf", "dxf": "projetos/evento-40mil/dxf/EV40_PCI_03_CORTES_PLANO_ABANDONO.dxf"}, {"num": "04/09", "titulo": "Detalhes Executivos — Central de Geradores (3× 500 kVA) e Extintores", "stem": "EV40_PCI_04_DET_GERADORES_EXTINTORES", "preview": "assets/previews/evento-40mil/EV40_PCI_04_DET_GERADORES_EXTINTORES.png", "pdf": "projetos/evento-40mil/pranchas/EV40_PCI_04_DET_GERADORES_EXTINTORES.pdf", "dxf": "projetos/evento-40mil/dxf/EV40_PCI_04_DET_GERADORES_EXTINTORES.dxf"}, {"num": "05/09", "titulo": "Detalhes Executivos — Palco Treliçado 3D, Camarote, Barreira e Portão Antipânico", "stem": "EV40_PCI_05_DET_PALCO_CAMAROTE_PORTAO", "preview": "assets/previews/evento-40mil/EV40_PCI_05_DET_PALCO_CAMAROTE_PORTAO.png", "pdf": "projetos/evento-40mil/pranchas/EV40_PCI_05_DET_PALCO_CAMAROTE_PORTAO.pdf", "dxf": "projetos/evento-40mil/dxf/EV40_PCI_05_DET_PALCO_CAMAROTE_PORTAO.dxf"}, {"num": "06/09", "titulo": "Detalhes Padrão — Extintores de Incêndio e Carreta sobre Rodas", "stem": "EV40_PCI_06_DET_EXTINTORES", "preview": "assets/previews/evento-40mil/EV40_PCI_06_DET_EXTINTORES.png", "pdf": "projetos/evento-40mil/pranchas/EV40_PCI_06_DET_EXTINTORES.pdf", "dxf": "projetos/evento-40mil/dxf/EV40_PCI_06_DET_EXTINTORES.dxf"}, {"num": "07/09", "titulo": "Detalhes Padrão — Sinalização de Emergência, Faixas e Placa de Lotação", "stem": "EV40_PCI_07_DET_SINALIZACAO_LOTACAO", "preview": "assets/previews/evento-40mil/EV40_PCI_07_DET_SINALIZACAO_LOTACAO.png", "pdf": "projetos/evento-40mil/pranchas/EV40_PCI_07_DET_SINALIZACAO_LOTACAO.pdf", "dxf": "projetos/evento-40mil/dxf/EV40_PCI_07_DET_SINALIZACAO_LOTACAO.dxf"}, {"num": "08/09", "titulo": "Detalhes Padrão — Iluminação de Emergência e Autonomia (RT 001/2023)", "stem": "EV40_PCI_08_DET_ILUMINACAO", "preview": "assets/previews/evento-40mil/EV40_PCI_08_DET_ILUMINACAO.png", "pdf": "projetos/evento-40mil/pranchas/EV40_PCI_08_DET_ILUMINACAO.pdf", "dxf": "projetos/evento-40mil/dxf/EV40_PCI_08_DET_ILUMINACAO.dxf"}, {"num": "09/09", "titulo": "Detalhes Padrão — Escadas, Corrimãos e Guarda-Corpos", "stem": "EV40_PCI_09_DET_ESCADAS_GUARDACORPO", "preview": "assets/previews/evento-40mil/EV40_PCI_09_DET_ESCADAS_GUARDACORPO.png", "pdf": "projetos/evento-40mil/pranchas/EV40_PCI_09_DET_ESCADAS_GUARDACORPO.pdf", "dxf": "projetos/evento-40mil/dxf/EV40_PCI_09_DET_ESCADAS_GUARDACORPO.dxf"}], "evento-pequeno": [{"num": "01/08", "titulo": "Implantação Geral (< 40 mil p.) e Memorial de Cálculo COSCIP-PE", "stem": "EVPQ_PCI_01_IMPLANTACAO_COSCIP", "preview": "assets/previews/evento-pequeno/EVPQ_PCI_01_IMPLANTACAO_COSCIP.png", "pdf": "projetos/evento-pequeno/pranchas/EVPQ_PCI_01_IMPLANTACAO_COSCIP.pdf", "dxf": "projetos/evento-pequeno/dxf/EVPQ_PCI_01_IMPLANTACAO_COSCIP.dxf"}, {"num": "02/08", "titulo": "Plantas Ampliadas (1:100) — Palco, Camarins, Camarote, Praça e Corte", "stem": "EVPQ_PCI_02_PALCO_CAMAROTE_PRACA", "preview": "assets/previews/evento-pequeno/EVPQ_PCI_02_PALCO_CAMAROTE_PRACA.png", "pdf": "projetos/evento-pequeno/pranchas/EVPQ_PCI_02_PALCO_CAMAROTE_PRACA.pdf", "dxf": "projetos/evento-pequeno/dxf/EVPQ_PCI_02_PALCO_CAMAROTE_PRACA.dxf"}, {"num": "03/08", "titulo": "Detalhes Executivos — Central de Geradores (2× 180 kVA) e Extintores", "stem": "EVPQ_PCI_03_DET_GERADORES_EXTINTORES", "preview": "assets/previews/evento-pequeno/EVPQ_PCI_03_DET_GERADORES_EXTINTORES.png", "pdf": "projetos/evento-pequeno/pranchas/EVPQ_PCI_03_DET_GERADORES_EXTINTORES.pdf", "dxf": "projetos/evento-pequeno/dxf/EVPQ_PCI_03_DET_GERADORES_EXTINTORES.dxf"}, {"num": "04/08", "titulo": "Detalhes Executivos — Palco Treliçado 3D, Camarote, Barreira e Portão", "stem": "EVPQ_PCI_04_DET_PALCO_CAMAROTE_PORTAO", "preview": "assets/previews/evento-pequeno/EVPQ_PCI_04_DET_PALCO_CAMAROTE_PORTAO.png", "pdf": "projetos/evento-pequeno/pranchas/EVPQ_PCI_04_DET_PALCO_CAMAROTE_PORTAO.pdf", "dxf": "projetos/evento-pequeno/dxf/EVPQ_PCI_04_DET_PALCO_CAMAROTE_PORTAO.dxf"}, {"num": "05/08", "titulo": "Detalhes Padrão — Extintores de Incêndio e Carreta sobre Rodas", "stem": "EVPQ_PCI_05_DET_EXTINTORES", "preview": "assets/previews/evento-pequeno/EVPQ_PCI_05_DET_EXTINTORES.png", "pdf": "projetos/evento-pequeno/pranchas/EVPQ_PCI_05_DET_EXTINTORES.pdf", "dxf": "projetos/evento-pequeno/dxf/EVPQ_PCI_05_DET_EXTINTORES.dxf"}, {"num": "06/08", "titulo": "Detalhes Padrão — Sinalização de Emergência e Placa de Lotação", "stem": "EVPQ_PCI_06_DET_SINALIZACAO_LOTACAO", "preview": "assets/previews/evento-pequeno/EVPQ_PCI_06_DET_SINALIZACAO_LOTACAO.png", "pdf": "projetos/evento-pequeno/pranchas/EVPQ_PCI_06_DET_SINALIZACAO_LOTACAO.pdf", "dxf": "projetos/evento-pequeno/dxf/EVPQ_PCI_06_DET_SINALIZACAO_LOTACAO.dxf"}, {"num": "07/08", "titulo": "Detalhes Padrão — Iluminação de Emergência (RT 001/2023)", "stem": "EVPQ_PCI_07_DET_ILUMINACAO", "preview": "assets/previews/evento-pequeno/EVPQ_PCI_07_DET_ILUMINACAO.png", "pdf": "projetos/evento-pequeno/pranchas/EVPQ_PCI_07_DET_ILUMINACAO.pdf", "dxf": "projetos/evento-pequeno/dxf/EVPQ_PCI_07_DET_ILUMINACAO.dxf"}, {"num": "08/08", "titulo": "Detalhes Padrão — Escadas, Corrimãos e Guarda-Corpos", "stem": "EVPQ_PCI_08_DET_ESCADAS_GUARDACORPO", "preview": "assets/previews/evento-pequeno/EVPQ_PCI_08_DET_ESCADAS_GUARDACORPO.png", "pdf": "projetos/evento-pequeno/pranchas/EVPQ_PCI_08_DET_ESCADAS_GUARDACORPO.pdf", "dxf": "projetos/evento-pequeno/dxf/EVPQ_PCI_08_DET_ESCADAS_GUARDACORPO.dxf"}]};
+let curList = [], curIdx = 0, zoom = 1;
+
+function renderGallery(slug) {
+  const el = document.getElementById('gal-' + slug);
+  const list = CATALOG[slug] || [];
+  el.innerHTML = list.map((it, idx) => `
+    <article class="sheet-card">
+      <div class="sheet-thumb" onclick="openLB('${slug}', ${idx})">
+        <span class="sheet-num">PRANCHA ${it.num}</span>
+        <img src="${it.preview}" alt="${it.titulo}" loading="lazy">
+      </div>
+      <div class="sheet-body">
+        <div class="sheet-title">${it.titulo}</div>
+        <div class="sheet-links">
+          <button class="zoom" onclick="openLB('${slug}', ${idx})">🔍 Ampliar</button>
+          <a class="pdf" href="${it.pdf}" target="_blank">📄 PDF A1</a>
+          <a href="${it.dxf}" download>📐 DXF R12</a>
+        </div>
+      </div>
+    </article>
+  `).join('');
+}
+
+['buona-vita', 'evento-40mil', 'evento-pequeno'].forEach(renderGallery);
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    history.replaceState(null, '', '#' + btn.dataset.tab);
+  });
+});
+
+if (location.hash) {
+  const t = location.hash.slice(1);
+  const b = document.querySelector(`.tab-btn[data-tab="${t}"]`);
+  if (b) b.click();
+}
+
+function showLB() {
+  const it = curList[curIdx];
+  zoom = 1;
+  const img = document.getElementById('lb-img');
+  img.src = it.preview;
+  img.style.transform = 'scale(1)';
+  document.getElementById('lb-title').textContent = `Prancha ${it.num} — ${it.titulo}`;
+  document.getElementById('lb-pdf').href = it.pdf;
+  document.getElementById('lb-dxf').href = it.dxf;
+}
+function openLB(slug, idx) {
+  curList = CATALOG[slug]; curIdx = idx; showLB();
+  document.getElementById('lightbox').classList.add('open');
+}
+function closeLB() { document.getElementById('lightbox').classList.remove('open'); }
+document.getElementById('lb-close').onclick = closeLB;
+document.getElementById('lb-prev').onclick = () => { curIdx = (curIdx - 1 + curList.length) % curList.length; showLB(); };
+document.getElementById('lb-next').onclick = () => { curIdx = (curIdx + 1) % curList.length; showLB(); };
+document.getElementById('lb-zin').onclick = () => { zoom = Math.min(3.5, zoom + 0.4); document.getElementById('lb-img').style.transform = `scale(${zoom})`; };
+document.getElementById('lb-zout').onclick = () => { zoom = Math.max(0.6, zoom - 0.3); document.getElementById('lb-img').style.transform = `scale(${zoom})`; };
+document.getElementById('lb-zreset').onclick = () => { zoom = 1; document.getElementById('lb-img').style.transform = 'scale(1)'; };
+document.addEventListener('keydown', e => {
+  if (!document.getElementById('lightbox').classList.contains('open')) return;
+  if (e.key === 'Escape') closeLB();
+  if (e.key === 'ArrowLeft') document.getElementById('lb-prev').click();
+  if (e.key === 'ArrowRight') document.getElementById('lb-next').click();
+});
+</script>
+</body>
+</html>

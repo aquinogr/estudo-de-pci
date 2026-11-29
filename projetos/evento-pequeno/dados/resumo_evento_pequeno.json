@@ -1,0 +1,63 @@
+{
+  "spec": {
+    "nome": "ARENA CULTURAL DO SERTÃO — SHOW DE MÉDIO PORTE (< 40.000 PESSOAS)",
+    "local": "ESPAÇO CULTURAL SÃO FRANCISCO — PETROLINA - PE (ESTUDO TÉCNICO SIMULADO)",
+    "terreno_w": 80.0,
+    "terreno_h": 45.0,
+    "palco_w": 14.0,
+    "palco_d": 10.0,
+    "deck_h": 1.4,
+    "roof_h": 8.5,
+    "wings": false,
+    "n_gmg": 2,
+    "kva": 180,
+    "areas_publico": [
+      {
+        "id": "PG",
+        "nome": "PISTA GERAL DESCOBERTA",
+        "area": 1920.0,
+        "c_d": 100,
+        "tipo": "Tipo H (1 p/m²)",
+        "P": 1920,
+        "N": 20
+      },
+      {
+        "id": "PV",
+        "nome": "PISTA VIP COBERTA (TENDA)",
+        "area": 180.0,
+        "c_d": 100,
+        "tipo": "Tipo H (1 p/m²)",
+        "P": 180,
+        "N": 2
+      },
+      {
+        "id": "CM",
+        "nome": "CAMAROTE ELEVADO (h=1,20 m)",
+        "area": 240.0,
+        "c_d": 75,
+        "tipo": "Tipo H (1 p/m²)",
+        "P": 240,
+        "N": 4
+      },
+      {
+        "id": "PA",
+        "nome": "PRAÇA DE ALIMENTAÇÃO (COBERTA)",
+        "area": 320.0,
+        "c_d": 100,
+        "tipo": "Tipo H (1 p/m²)",
+        "P": 320,
+        "N": 4
+      }
+    ],
+    "estruturas_montadas_m2": 1032.0
+  },
+  "totais": {
+    "area_pub": 2660.0,
+    "estruturas_m2": 1032.0,
+    "p_tot": 2660,
+    "n_port_exig": 27,
+    "up_port_prev": 32,
+    "n_esc_cam": 4,
+    "up_esc_prev": 6
+  }
+}
