@@ -82,7 +82,7 @@
       },
       {
         "id": "CO",
-        "nome": "CAMAROTE VIP OESTE (h=1,50m)",
+        "nome": "CAMAROTE VIP OESTE (h=1,5m)",
         "area": 600.0,
         "modo": "camarote",
         "D_calc": 2.5,
@@ -99,7 +99,7 @@
       },
       {
         "id": "CL",
-        "nome": "CAMAROTE VIP LESTE (h=1,50m)",
+        "nome": "CAMAROTE VIP LESTE (h=1,5m)",
         "area": 600.0,
         "modo": "camarote",
         "D_calc": 2.5,
