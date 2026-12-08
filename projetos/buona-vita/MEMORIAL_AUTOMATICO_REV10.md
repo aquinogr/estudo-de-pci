@@ -2,7 +2,7 @@
 
 **Empreendimento:** CONDOMÍNIO RESIDENCIAL BUONA VITA — ÁREAS COMUNS (1.149 LOTES / 1.187,54 m² CONSTRUÍDOS)  
 **Local:** PETROLINA - PE (ESTUDO TÉCNICO DE ENGENHARIA CONTRA INCÊNDIO)  
-**Caderno de Pranchas:** `12` pranchas executivas formato A1 (`841 × 594 mm`) + arquivos vetoriais `DXF R12`
+**Caderno de Pranchas:** `16` pranchas executivas formato A1 (`841 × 594 mm`) + arquivos vetoriais `DXF R12` (inclui Prancha 12 Central de GLP e Prancha 13 Revenda de GLP separadas, Prancha 14 Sprinklers/VGA/Suportes 3D, Prancha 15 SDAI e Prancha 16 SPDA NBR 5419:2026 3D)
 
 > **Aviso técnico:** Estudo técnico simulado de engenharia (não destinado a protocolo no CBMPE), com arquitetura interna de estudo e verificação matemática integral conforme o COSCIP-PE vigente (Decreto nº 19.644/1997 consolidado até os Decretos nº 58.690/2025 e 59.579/2025), NT 1.02, RT 001/2023, NT 1.06/2024 e ABNT NBR 16820.
 
@@ -10,8 +10,9 @@
 
 | Sistema / Equipamento | Qtd. | Especificação e Fundamento Legal |
 |---|---:|---|
-| Extintor PQS-ABC 4 kg (1 UE — Classes A/B/C) | **10** | COSCIP-PE Arts. 31–35; suporte de parede (alça superior ≤ 1,60 m), disco CB 193 (≥ 0,50 m acima) e piso 1,00 × 1,00 m |
-| Extintor CO2 6 kg (1 UE — Classes B/C) | **3** | Escritório (`E03B`), Portaria (`E04B`) e Casa de Bombas (`E11`) — computadores, rack CFTV e quadros elétricos |
+| Extintor PQS-ABC 4 kg (1 UE — Classes A/B/C) | **8** | COSCIP-PE Arts. 31–35; Clube (`E01`–`E03`), Portaria (`E04`) e CQ1–CQ4 (`E05`–`E08`); suporte de parede (alça superior ≤ 1,60 m), disco CB 193 (≥ 0,50 m acima) e piso 1,00 × 1,00 m |
+| Extintor PQS-ABC 8 kg (2 UE — Classes A/B/C) | **2** | Academia (`E09`) e CQ5/CQ6 (`E10`): áreas > 50 m² exigem 2 UE (Art. 31 § 7º); a carga excedente forma a 2ª UE (§ 2º), com um só aparelho |
+| Extintor CO2 6 kg (1 UE — Classes B/C) | **1** | Casa de Bombas (`E11`): motores e quadro elétrico, risco predominantemente elétrico; 30 m² ≤ 50 m² → 1 UE (Art. 31 § 8º) |
 | Bloco autônomo LED de teto 100 lm | **9** | COSCIP-PE Art. 206 + RT 001/2023 (`7` no Clube incl. Escritório e Copa/WC + `2` na Academia); bivolt 100–240 V, autonomia ≥ 1 h |
 | Placa fotoluminescente S12 (SAÍDA) | **10** | COSCIP-PE Art. 209 § 2º + NBR 16820 ($A > L^2/2000$): **4× 20 × 40 cm, 4× 15 × 30 cm, 2× 25 × 50 cm** |
 | Hidrante público de coluna (Vila) | **2** | COSCIP-PE Art. 8º, § 1º (1.149 lotes). R01 verificado pelo critério funcional (Art. 53 §§ 3º–4º) |
@@ -57,11 +58,11 @@ Todos os caminhamentos foram medidos pelo **trajeto real percorrido pelo operado
 
 | Bloco | Área (m²) | Unidades Previstas | Cobertura Classe A (≤ 500 m²/UE) | Caminhamento Real Máx. (m) | Limite (m) | Status |
 |---|---:|---|---:|---:|---:|---|
-| CL — Clube Social e Minimercado | 672,40 | `3× PQS 4 kg` + `1× CO2 6 kg` | 224,1 m²/UE | **16,69** *(Depósito NO → E02)* | 20,0 | **ATENDE** |
-| PO — Portaria | 48,00 | `1× PQS 4 kg` + `1× CO2 6 kg` | 48,0 m²/UE | **8,39** | 20,0 | **ATENDE** |
+| CL — Clube Social e Minimercado | 672,40 | `3× PQS-ABC 4 kg` (3 UE) | 224,1 m²/UE | **16,69** *(Depósito NO → E02)* | 20,0 | **ATENDE** |
+| PO — Portaria | 48,00 | `1× PQS-ABC 4 kg` *(Art. 31 § 8º ≤ 50 m²; mobiliário + CFTV → ABC)* | 48,0 m²/UE | **8,39** | 20,0 | **ATENDE** |
 | CQ1 a CQ4 — Churrasqueiras 1 a 4 | 26,01 cada | `1× PQS 4 kg` cada | 26,0 m²/UE | **5,29** | 20,0 | **ATENDE** |
-| AC — Academia | 249,10 | `1× PQS 4 kg` | 249,1 m²/UE | **17,57** *(Sanitários NO → E09)* | 20,0 | **ATENDE** |
-| CQ5 — Churrasqueiras 5 e 6 | 84,00 | `1× PQS 4 kg` | 84,0 m²/UE | **7,79** | 20,0 | **ATENDE** |
+| AC — Academia | 249,10 | `1× PQS-ABC 8 kg` (2 UE, Art. 31 §§ 2º e 7º) | 124,6 m²/UE | **17,57** *(Sanitários NO → E09)* | 20,0 | **ATENDE** |
+| CQ5 — Churrasqueiras 5 e 6 | 84,00 | `1× PQS-ABC 8 kg` (2 UE, Art. 31 §§ 2º e 7º) | 42,0 m²/UE | **7,79** | 20,0 | **ATENDE** |
 | CB — Casa de Bombas (abastecimento) | 30,00 | `1× CO2 6 kg` *(Art. 31 § 8º ≤ 50 m²)* | 30,0 m²/UE *(B/C)* | **5,97** | 15,0 | **ATENDE** |
 
 ## 5. Iluminação de Emergência Sala a Sala (`RT CBMPE nº 001/2023`, Rev. 01)
